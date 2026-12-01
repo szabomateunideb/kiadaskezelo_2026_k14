@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {bejelentkezes} from "../api.js";
 
-export default function LoginPage({onSikeresBelepes}) {
+export default function LoginPage({onSikeresBelepes, onRegisztracio}) {
     const [felhasznalonev, setFelhasznalonev] = useState('')
     const [jelszo,setJelszo] = useState('')
     const [hiba, setHiba] = useState('')
@@ -9,6 +9,7 @@ export default function LoginPage({onSikeresBelepes}) {
 
     async function kuldes(esemeny) {
         esemeny.preventDefault()
+        setHiba('')
         setTolt(true)
         try {
             const token = await bejelentkezes(felhasznalonev,jelszo)
@@ -46,6 +47,11 @@ export default function LoginPage({onSikeresBelepes}) {
             </button>
 
             {hiba && <p className="hiba">{hiba}</p> }
+
+            <p>Nincs fiókod?{' '}</p>
+            <button type="button" className="link" onClick={onRegisztracio}>
+                Regisztráció
+            </button>
         </form>
     )
 }

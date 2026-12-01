@@ -9,6 +9,7 @@ export default defineConfig({
     proxy: {
       '/auth' : 'http://localhost:9090',
       '/hello' : 'http://localhost:9090',
+      '/api' : 'http://localhost:9090',
     },
   },
 })
